@@ -68,6 +68,9 @@ void setup() {
   Serial.println();
   Serial.println("Plane Radar");
 
+  pinMode(config::kLedPin, OUTPUT);
+  digitalWrite(config::kLedPin, HIGH);  // HIGH = off (active LOW)
+
   bootButtonInit();
   displayInit();
   if (wifiShowsSetupScreenOnBoot()) {
