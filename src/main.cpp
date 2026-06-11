@@ -2,6 +2,7 @@
  * Plane Radar — WiFi setup, then radar UI on the round GC9A01 display.
  */
 
+#include <Adafruit_NeoPixel.h>
 #include <Arduino.h>
 #include <WiFi.h>
 
@@ -68,8 +69,10 @@ void setup() {
   Serial.println();
   Serial.println("Plane Radar");
 
-  pinMode(config::kLedPin, OUTPUT);
-  digitalWrite(config::kLedPin, LOW);  // LOW = off (active HIGH)
+  Adafruit_NeoPixel led(1, config::kLedPin, NEO_GRB + NEO_KHZ800);
+  led.begin();
+  led.setPixelColor(0, 0);
+  led.show();
 
   bootButtonInit();
   displayInit();
