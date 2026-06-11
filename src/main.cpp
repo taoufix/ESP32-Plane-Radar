@@ -69,7 +69,7 @@ void setup() {
   Serial.println("Plane Radar");
 
   pinMode(config::kLedPin, OUTPUT);
-  digitalWrite(config::kLedPin, HIGH);  // HIGH = off (active LOW)
+  digitalWrite(config::kLedPin, LOW);  // LOW = off (active HIGH)
 
   bootButtonInit();
   displayInit();
